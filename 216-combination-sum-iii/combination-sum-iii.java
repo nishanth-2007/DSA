@@ -6,8 +6,8 @@ class Solution {
         }
         for(int pos=i;pos<a.length;pos++){
             if(a[pos]>sum) break;
-            if(k==0 && sum!=0) continue;
-            if(k!=0 && sum==0) continue;
+            if(k==0 && sum!=0) break;
+            if(k!=0 && sum==0) break;
             ds.add(a[pos]);
             solve(pos+1,a,ds,ans,k-1,sum-a[pos],kk);
             ds.remove(ds.size()-1);
