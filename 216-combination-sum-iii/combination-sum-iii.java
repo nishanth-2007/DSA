@@ -1,6 +1,6 @@
 class Solution {
     public void solve(int i,int[] a,List<Integer> ds,List<List<Integer>> ans,int k,int sum,int kk){
-        if(sum==0 && k==0 && ds.size()==kk){
+        if(sum==0 && k==0 ){
             ans.add(new ArrayList<>(ds));
             return;
         }
@@ -11,7 +11,6 @@ class Solution {
             ds.add(a[pos]);
             solve(pos+1,a,ds,ans,k-1,sum-a[pos],kk);
             ds.remove(ds.size()-1);
-            solve(pos+1,a,ds,ans,k+1,sum+a[pos],kk);
         }
     }
     public List<List<Integer>> combinationSum3(int k, int n) {
