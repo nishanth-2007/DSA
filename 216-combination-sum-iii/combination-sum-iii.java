@@ -1,5 +1,5 @@
 class Solution {
-    public void solve(int i,int[] a,List<Integer> ds,List<List<Integer>> ans,int k,int sum,int kk){
+    public void solve(int i,int[] a,List<Integer> ds,List<List<Integer>> ans,int k,int sum){
         if(sum==0 && k==0 ){
             ans.add(new ArrayList<>(ds));
             return;
@@ -9,7 +9,7 @@ class Solution {
             if(k==0 && sum!=0) break;
             if(k!=0 && sum==0) break;
             ds.add(a[pos]);
-            solve(pos+1,a,ds,ans,k-1,sum-a[pos],kk);
+            solve(pos+1,a,ds,ans,k-1,sum-a[pos]);
             ds.remove(ds.size()-1);
         }
     }
@@ -18,7 +18,7 @@ class Solution {
         List<Integer> ds=new ArrayList<>();
         int[] nums={1,2,3,4,5,6,7,8,9};
         int kk=k;
-        solve(0,nums,ds,ans,k,n,kk);
+        solve(0,nums,ds,ans,k,n);
         return ans;
     }
 }
