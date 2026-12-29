@@ -12,6 +12,7 @@ class Solution {
     }
     public List<String> letterCombinations(String digits) {
         List<String> ans=new ArrayList<>();
+        if(digits.length()==0 || digits==null) return ans;
         combination("",digits,0,ans);
         return ans;
     }
